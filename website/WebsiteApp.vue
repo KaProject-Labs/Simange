@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from 'vue';
-import { useGameStore } from '../src/stores/gameStore';
 import * as simpleIcons from 'simple-icons';
 import SimangeLogo from '../src/components/SimangeLogo.vue';
 import SimpleIcon from '../src/components/SimpleIcon.vue';
@@ -11,11 +10,6 @@ import {
   IconBrandGithub,
   IconPlayerPlay,
   IconDownload,
-  IconStar,
-  IconCode,
-  IconShieldCheck,
-  IconBolt,
-  IconChartBar,
 } from '@tabler/icons-vue';
 
 const {
@@ -39,8 +33,6 @@ const {
   siTypescript,
   siGithub,
 } = simpleIcons as any;
-
-const store = useGameStore();
 
 // ── Web Audio Synth ──────────────────────────────────────────────────
 const sfxEnabled = ref(true);
