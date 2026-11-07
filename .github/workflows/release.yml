@@ -23,10 +23,10 @@ jobs:
         include:
           - platform: windows-latest
             target: x86_64-pc-windows-msvc
-            bundle: nsis
-          - platform: ubuntu-24.04
+            bundle: nsis,msi
+          - platform: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
-            bundle: appimage
+            bundle: appimage,deb
 
     runs-on: ${{ matrix.platform }}
 
@@ -56,7 +56,6 @@ jobs:
           sudo apt-get install -y \
             build-essential \
             curl \
-<<<<<<< HEAD
             wget \
             file \
             libxdo-dev \
@@ -65,23 +64,11 @@ jobs:
             librsvg2-dev \
             patchelf \
             libwebkit2gtk-4.1-dev \
-            pkg-config
-=======
-            file \
-            libayatana-appindicator3-dev \
-            libssl-dev \
-            libwebkit2gtk-4.1-dev \
-            librsvg2-dev \
-            patchelf \
             pkg-config \
-            wget
->>>>>>> e3cbfb756c94533f79f981e6eb90718f1bd0159e
+            squashfs-tools
 
       - name: Install frontend dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Generate Tauri icons
-        run: bun run tauri icon public/simange-logo.svg --output src-tauri/icons
+        run: bun install
 
       - name: Build and publish desktop bundle
         uses: tauri-apps/tauri-action@v0
@@ -93,18 +80,14 @@ jobs:
           releaseBody: 'Simange (Simulation of Exchange) automated desktop release. Licensed under GNU GPL-3.0.'
           releaseDraft: false
           prerelease: false
-<<<<<<< HEAD
-          args: ${{ matrix.args }}
+          args: --target ${{ matrix.target }} --bundles ${{ matrix.bundle }}
 
       - name: Upload Installer Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: simange-release-${{ matrix.platform }}
           path: |
+            src-tauri/target/${{ matrix.target }}/release/bundle/**
             src-tauri/target/release/bundle/**
           if-no-files-found: warn
           retention-days: 30
-=======
-          args: --target ${{ matrix.target }} --bundles ${{ matrix.bundle }}
-          
->>>>>>> e3cbfb756c94533f79f981e6eb90718f1bd0159e

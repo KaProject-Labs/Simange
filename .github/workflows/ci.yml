@@ -25,7 +25,7 @@ jobs:
           bun-version: latest
 
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun install
 
       - name: Type check
         run: bun run vue-tsc --noEmit
@@ -48,7 +48,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: ubuntu-24.04
+          - platform: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
             bundle: appimage
           - platform: windows-latest
@@ -68,7 +68,6 @@ jobs:
           sudo apt-get install -y \
             build-essential \
             curl \
-<<<<<<< HEAD
             wget \
             file \
             libxdo-dev \
@@ -77,17 +76,8 @@ jobs:
             librsvg2-dev \
             patchelf \
             libwebkit2gtk-4.1-dev \
-            pkg-config
-=======
-            file \
-            libayatana-appindicator3-dev \
-            libssl-dev \
-            libwebkit2gtk-4.1-dev \
-            librsvg2-dev \
-            patchelf \
             pkg-config \
-            wget
->>>>>>> e3cbfb756c94533f79f981e6eb90718f1bd0159e
+            squashfs-tools
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
@@ -105,10 +95,7 @@ jobs:
           bun-version: latest
 
       - name: Install frontend dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Generate Tauri icons
-        run: bun run tauri icon public/simange-logo.svg --output src-tauri/icons
+        run: bun install
 
       - name: Build Tauri app
         uses: tauri-apps/tauri-action@v0
@@ -120,16 +107,9 @@ jobs:
       - name: Upload Tauri installers
         uses: actions/upload-artifact@v4
         with:
-<<<<<<< HEAD
           name: simange-installer-${{ matrix.platform }}
           path: |
             src-tauri/target/${{ matrix.target }}/release/bundle/**
             src-tauri/target/release/bundle/**
           if-no-files-found: warn
-=======
-          name: simange-${{ matrix.platform }}-${{ matrix.bundle }}
-          path: src-tauri/target/${{ matrix.target }}/release/bundle/${{ matrix.bundle }}/
-          if-no-files-found: error
->>>>>>> e3cbfb756c94533f79f981e6eb90718f1bd0159e
           retention-days: 14
-          
