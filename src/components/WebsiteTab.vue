@@ -10,7 +10,7 @@ import {
   IconShieldCheck,
 } from '@tabler/icons-vue';
 
-import WebsiteApp from '../website/WebsiteApp.vue';
+import WebsiteApp from '../../website/WebsiteApp.vue';
 
 const store = useGameStore();
 

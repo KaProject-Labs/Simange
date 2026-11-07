@@ -5,6 +5,10 @@ on:
     branches: [main, master, develop]
   pull_request:
     branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -24,7 +28,7 @@ jobs:
         run: bun install
 
       - name: Type check
-        run: bun run vue-tsc --noEmit || true
+        run: bun run vue-tsc --noEmit
 
       - name: Build (Vite)
         run: bun run build
@@ -59,11 +63,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            libwebkit2gtk-4.1-dev \
-            libappindicator3-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev \
+            libssl-dev \
+            libayatana-appindicator3-dev \
             librsvg2-dev \
             patchelf \
-            libssl-dev \
+            libwebkit2gtk-4.1-dev \
             pkg-config
 
       - name: Setup Rust
@@ -91,9 +100,12 @@ jobs:
         with:
           args: --target ${{ matrix.target }}
 
-      - name: Upload Tauri artifacts
+      - name: Upload Tauri installers
         uses: actions/upload-artifact@v4
         with:
-          name: simange-${{ matrix.platform }}
-          path: src-tauri/target/${{ matrix.target }}/release/bundle/
+          name: simange-installer-${{ matrix.platform }}
+          path: |
+            src-tauri/target/${{ matrix.target }}/release/bundle/**
+            src-tauri/target/release/bundle/**
+          if-no-files-found: warn
           retention-days: 14

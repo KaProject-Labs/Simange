@@ -30,6 +30,12 @@ const FICTION_DOMAINS = [
   'bloomberg-wire.org',
   'simange.io',
   'simange.org',
+  'googol.com',
+  'googol.org',
+  'mate.io',
+  'mate.org',
+  'fonomic.com',
+  'fonomic.org',
   'bronomy.search',
   'bronomy://settings',
   'bronomy://about',
@@ -110,6 +116,15 @@ function getDomainMeta(url: string, article?: string | null): { title: string; i
   }
   if (clean.includes('simange.io') || clean.includes('simange.org')) {
     return { title: 'Simange.io: Terminal Portal', icon: '🎮' };
+  }
+  if (clean.includes('googol.com') || clean.includes('googol.org')) {
+    return { title: 'Googol Search & Quantum Cloud', icon: '🔴' };
+  }
+  if (clean.includes('mate.io') || clean.includes('mate.org')) {
+    return { title: 'Mate Corp: Metaverse & Social Feed', icon: '🕶️' };
+  }
+  if (clean.includes('fonomic.com') || clean.includes('fonomic.org')) {
+    return { title: 'Fonomic — Global Social Media & Financial Forum', icon: '🌐' };
   }
   return { title: clean.replace(/^https?:\/\//, ''), icon: '🌐' };
 }
@@ -449,6 +464,119 @@ function triggerSolonaStress() {
 const deployedContractHash = ref<string | null>(null);
 const isDeployingContract = ref(false);
 
+// Googol Quantum Search State
+const googolQuery = ref('');
+const googolResults = ref<Array<{ title: string; snippet: string; link: string }>>([
+  { title: 'Project Sycamore 2.0: Quantum Dominance Achieved', snippet: 'Googol claims quantum computer solved benchmarking problem in 3.2 seconds that would take MicroHard supercomputer 47,000 years.', link: 'https://googol.com/quantum' },
+  { title: 'Antitrust Update: Department of Fairness vs Googol Alphabet', snippet: 'Regulators investigate monopolization of search algorithms, ad exchanges, and browser routing.', link: 'https://googol.com/news' },
+  { title: 'Googol Tensor AI: 10M Tokens Context Window', snippet: 'Developers announce next-gen multimodal engine capable of reading entire corporate filings instantly.', link: 'https://googol.com/ai' }
+]);
+
+// Mate Metaverse VR State
+const vrVisits = ref(1420);
+const mateMetaverseFeed = ref([
+  { user: 'MarkZuck_Avatar', role: 'CEO', avatar: '🤖', text: 'Legs are officially enabled in the Horizon Metaverse! Welcome to the future of virtual corporate syncs.', likes: 892 },
+  { user: 'DigitalRealEstateWhale', role: 'Investor', avatar: '🏙️', text: 'Just bought virtual land adjacent to Pear flagship store for 45 AETH. Bullish on digital retail.', likes: 312 },
+  { user: 'QuestVisionDegen', role: 'User', avatar: '🥽', text: 'Attending my performance review inside VR while wearing pajamas. Productivity +100%.', likes: 641 }
+]);
+
+// ── Fonomic.com Social Media & Forum State (by FonomicMedia Inc. / The Stock Tech Co.) ──
+const fonomicActiveTab = ref<'feed' | 'forum' | 'trending'>('feed');
+const newFonomicPostTitle = ref('');
+const newFonomicPostContent = ref('');
+const newFonomicPostCategory = ref<'Market' | 'Crypto' | 'Tech' | 'Meme'>('Market');
+const fonomicPosts = ref([
+  {
+    id: 1,
+    author: 'StockTechOfficial',
+    role: 'Verified Corporate',
+    badge: '⚡ The Stock Tech Co.',
+    avatar: '🏢',
+    title: 'FonomicMedia Inc. Network Status: High Traffic Volatility',
+    content: 'All algorithmic market routing across Bronomy and Fonomic is operating with zero dropouts. Share your portfolio positions below!',
+    time: '12m ago',
+    likes: 1243,
+    userLiked: false,
+    reposts: 284,
+    replies: [
+      { author: 'AlphaHunter_99', text: 'Best financial network out there. ApesWallStreet is crazy but Fonomic has the real alpha.', time: '8m ago' }
+    ]
+  },
+  {
+    id: 2,
+    author: 'TitaniumTrader',
+    role: 'Pro Analyst',
+    badge: '💎 Top Contributor',
+    avatar: '📊',
+    title: 'Why PEAR Inc. Subconscious Thought Wave Is The Next Supercycle',
+    content: 'Just reviewed the Pear.com leaked patents. If John Ternas delivers zero-port audio resonance, consumer tech margins are doubling. Long PEAR calls.',
+    time: '45m ago',
+    likes: 852,
+    userLiked: false,
+    reposts: 119,
+    replies: [
+      { author: 'SiliconSkeptic', text: 'Until the battery drains in 45 minutes haha.', time: '30m ago' }
+    ]
+  },
+  {
+    id: 3,
+    author: 'BytecoinHODLer',
+    role: 'Sovereign Miner',
+    badge: '₿ Block 840,000',
+    avatar: '🪙',
+    title: 'MicroHard Treasury adding Bytecoin is mathematically inevitable',
+    content: 'MicroHard CloudVault billings in BYTE prove fiat dilution is real. Do not sell your sovereign satoshis before the halving!',
+    time: '2h ago',
+    likes: 2410,
+    userLiked: false,
+    reposts: 640,
+    replies: []
+  }
+]);
+const fonomicReplyInputs = ref<{ [key: number]: string }>({});
+
+function submitFonomicPost() {
+  if (!newFonomicPostContent.value.trim()) return;
+  const newPost = {
+    id: Date.now(),
+    author: 'You (Trader_Anon)',
+    role: 'Terminal Player',
+    badge: '🎮 Simange Trader',
+    avatar: '🕹️',
+    title: newFonomicPostTitle.value.trim() || 'Live Dispatch from Simange Terminal',
+    content: newFonomicPostContent.value.trim(),
+    time: 'Just now',
+    likes: 1,
+    userLiked: true,
+    reposts: 0,
+    replies: []
+  };
+  fonomicPosts.value.unshift(newPost);
+  newFonomicPostTitle.value = '';
+  newFonomicPostContent.value = '';
+}
+
+function toggleFonomicLike(post: any) {
+  if (post.userLiked) {
+    post.likes--;
+    post.userLiked = false;
+  } else {
+    post.likes++;
+    post.userLiked = true;
+  }
+}
+
+function addFonomicReply(post: any) {
+  const text = (fonomicReplyInputs.value[post.id] || '').trim();
+  if (!text) return;
+  post.replies.push({
+    author: 'You (Trader_Anon)',
+    text,
+    time: 'Just now'
+  });
+  fonomicReplyInputs.value[post.id] = '';
+}
+
 function deploySmartContract() {
   isDeployingContract.value = true;
   deployedContractHash.value = null;
@@ -468,8 +596,11 @@ const bookmarks = [
   { name: 'Bytecoin.org', url: 'https://bytecoin.org/', icon: '₿' },
   { name: 'Aethereum.io', url: 'https://aethereum.io/', icon: '💎' },
   { name: 'MeowCoin.net', url: 'https://meowcoin.net/', icon: '🐱' },
+  { name: 'Fonomic.com', url: 'https://fonomic.com/', icon: '💬' },
   { name: 'ApesWallStreet.com', url: 'https://apeswallstreet.com/', icon: '🦍' },
   { name: 'MicroHard.com', url: 'https://microhard.com/', icon: '💻' },
+  { name: 'Googol.com', url: 'https://googol.com/', icon: '🔴' },
+  { name: 'Mate.io', url: 'https://mate.io/', icon: '🕶️' },
   { name: 'Solona.net', url: 'https://solona.net/', icon: '🟣' },
   { name: 'BloombergWire.net', url: 'https://bloomberg-wire.net/', icon: '📡' },
   { name: 'Settings', url: 'bronomy://settings', icon: '⚙' },
@@ -496,7 +627,10 @@ function normalizeUrl(input: string): string {
   if (lower === 'aethereum' || lower === 'eth' || lower === 'aeth') return 'https://aethereum.io/';
   if (lower === 'meowcoin' || lower === 'meow' || lower === 'doge') return 'https://meowcoin.net/';
   if (lower === 'apeswallstreet' || lower === 'wsb' || lower === 'wallstreetbets') return 'https://apeswallstreet.com/';
+  if (lower === 'fonomic' || lower === 'fonomic.com' || lower === 'fonomicmedia') return 'https://fonomic.com/';
   if (lower === 'microhard' || lower === 'microsoft' || lower === 'mhd') return 'https://microhard.com/';
+  if (lower === 'googol' || lower === 'google' || lower === 'goog') return 'https://googol.com/';
+  if (lower === 'mate' || lower === 'meta' || lower === 'zuck') return 'https://mate.io/';
   if (lower === 'solona' || lower === 'sol' || lower === 'solana') return 'https://solona.net/';
   if (lower === 'exsearch') return 'https://exsearch.net/';
   if (lower === 'bloomberg' || lower === 'bloomberg-wire' || lower === 'wire') return 'https://bloomberg-wire.net/';
@@ -1944,8 +2078,18 @@ function getAssetChange(symbol: string, fallback: string): { text: string; isPos
             <span class="font-black text-white text-base">r/ApesOfWallStreet</span>
             <span class="text-[10px] bg-[#ff4500] text-white px-2 py-0.5 rounded-full font-bold">DEGEN FORUM</span>
           </div>
-          <div class="text-xs text-gray-400 font-mono">
-            <span>2.8M Apes Online</span> • <span>Loss Porn Allowed</span>
+          <div class="flex items-center gap-3">
+            <button
+              @click="navigateTo('https://fonomic.com/')"
+              class="px-2.5 py-1 rounded-lg bg-[#00e5ff]/10 border border-[#00e5ff]/40 text-[#00e5ff] hover:bg-[#00e5ff]/20 text-xs font-mono font-bold transition flex items-center gap-1.5"
+              title="Visit Official Fonomic Platform"
+            >
+              <span>💬</span>
+              <span class="hidden sm:inline">Fonomic.com Platform</span>
+            </button>
+            <div class="text-xs text-gray-400 font-mono">
+              <span>2.8M Apes Online</span> • <span>Loss Porn Allowed</span>
+            </div>
           </div>
         </header>
 
@@ -2019,6 +2163,196 @@ function getAssetChange(symbol: string, fallback: string): { text: string; isPos
       </div>
 
       <!-- ============================================================== -->
+      <!-- 14.5. FONOMIC.COM (SOCIAL MEDIA & FORUM BY FONOMICMEDIA INC)   -->
+      <!-- ============================================================== -->
+      <div v-else-if="activeTab.url.includes('fonomic.com') || activeTab.url.includes('fonomic.org')" class="min-h-full bg-[#0b0f19] text-gray-100 font-sans pb-20">
+        <!-- Top Navigation -->
+        <header class="bg-[#0f172a] border-b border-[#1e293b] px-6 py-3 flex items-center justify-between sticky top-0 z-20 shadow-md">
+          <div class="flex items-center space-x-3 cursor-pointer" @click="navigateTo('https://fonomic.com/')">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#00e5ff] to-[#3b82f6] flex items-center justify-center text-black font-black text-lg shadow-[0_0_12px_rgba(0,229,255,0.4)]">
+              F
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-black text-white text-base tracking-wider font-mono">FONOMIC</span>
+                <span class="text-[9px] bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/30 px-1.5 py-0.2 rounded font-mono font-bold">
+                  v2.4
+                </span>
+              </div>
+              <p class="text-[10px] text-gray-400 font-mono">By FonomicMedia Inc. &bull; An affiliate of The Stock Tech Company Inc.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <!-- Alternative Link to ApesWallStreet -->
+            <button
+              @click="navigateTo('https://apeswallstreet.com/')"
+              class="px-3 py-1 rounded-lg bg-[#ff4500]/10 border border-[#ff4500]/40 text-[#ff4500] hover:bg-[#ff4500]/20 text-xs font-mono font-bold transition flex items-center gap-1.5"
+              title="Visit Fonomic Alternative"
+            >
+              <span>🦍</span>
+              <span class="hidden sm:inline">ApesWallStreet Alternative</span>
+            </button>
+            <div class="text-xs font-mono text-gray-400">
+              <span class="text-cyber-green font-bold">● 48,192</span> Traders Online
+            </div>
+          </div>
+        </header>
+
+        <div class="max-w-4xl mx-auto p-6 space-y-6">
+          <!-- Corporate Notice / Banner -->
+          <div class="p-4 bg-gradient-to-r from-[#0f172a] via-[#111c35] to-[#0f172a] border border-[#00e5ff]/30 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 text-xs font-mono text-[#00e5ff] font-bold">
+                <span>⚡ FONOMIC DISPATCH NETWORK</span>
+                <span class="text-gray-500">&bull;</span>
+                <span class="text-gray-400">The Stock Tech Company Inc. Ecosystem</span>
+              </div>
+              <p class="text-xs text-gray-300">
+                The official decentralized discussion forum for high-frequency traders, market makers, and retail degens.
+              </p>
+            </div>
+            <div class="flex gap-2 font-mono text-xs shrink-0">
+              <button
+                @click="fonomicActiveTab = 'feed'"
+                :class="fonomicActiveTab === 'feed' ? 'bg-[#00e5ff] text-black font-bold' : 'bg-[#1e293b] text-gray-300 hover:text-white'"
+                class="px-3 py-1.5 rounded-lg transition"
+              >
+                Global Feed
+              </button>
+              <button
+                @click="navigateTo('https://apeswallstreet.com/')"
+                class="px-3 py-1.5 rounded-lg bg-[#1e293b] text-gray-300 hover:text-[#ff4500] transition flex items-center gap-1"
+              >
+                <span>🦍 Degen Forum</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Send New Post Box (Player & Community Interactive) -->
+          <div class="p-5 bg-[#0f172a] border border-[#1e293b] rounded-2xl shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white font-mono flex items-center gap-2">
+                <span>✍️</span>
+                <span>Broadcast New Market Dispatch</span>
+              </span>
+              <span class="text-[10px] font-mono text-[#00e5ff]">Posting as Trader_Anon</span>
+            </div>
+
+            <input
+              v-model="newFonomicPostTitle"
+              placeholder="Headline / Asset Ticker (e.g. $BYTE, $PEAR, Market Analysis)..."
+              class="w-full bg-[#080d1a] border border-[#1e293b] rounded-xl px-4 py-2 text-xs text-white outline-none focus:border-[#00e5ff] font-mono"
+            />
+
+            <textarea
+              v-model="newFonomicPostContent"
+              rows="3"
+              placeholder="Share market insights, order book sentiment, rumors, or questions with the Fonomic network..."
+              class="w-full bg-[#080d1a] border border-[#1e293b] rounded-xl px-4 py-2.5 text-xs text-white outline-none focus:border-[#00e5ff] font-sans resize-none"
+            ></textarea>
+
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex gap-2 text-[11px] font-mono">
+                <span class="text-gray-500 self-center">Category:</span>
+                <button
+                  v-for="cat in (['Market', 'Crypto', 'Tech', 'Meme'] as const)"
+                  :key="cat"
+                  @click="newFonomicPostCategory = cat"
+                  :class="newFonomicPostCategory === cat ? 'bg-[#00e5ff]/20 text-[#00e5ff] border-[#00e5ff]/50' : 'bg-[#080d1a] text-gray-400 border-[#1e293b]'"
+                  class="px-2.5 py-0.5 rounded border transition"
+                >
+                  {{ cat }}
+                </button>
+              </div>
+
+              <button
+                @click="submitFonomicPost"
+                :disabled="!newFonomicPostContent.trim()"
+                class="px-5 py-2 bg-gradient-to-r from-[#00b4d8] to-[#00f796] hover:opacity-90 disabled:opacity-40 text-black font-bold text-xs font-mono rounded-xl transition shadow-[0_0_12px_rgba(0,247,150,0.3)] cursor-pointer"
+              >
+                Send Post 🚀
+              </button>
+            </div>
+          </div>
+
+          <!-- Feed Stream -->
+          <div class="space-y-4">
+            <div
+              v-for="post in fonomicPosts"
+              :key="post.id"
+              class="p-5 bg-[#0f172a] border border-[#1e293b] hover:border-[#334155] rounded-2xl shadow-sm transition space-y-3"
+            >
+              <!-- Post Author Header -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-2xl p-1.5 bg-[#080d1a] rounded-xl border border-[#1e293b]">{{ post.avatar }}</span>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-white text-xs font-mono">@{{ post.author }}</span>
+                      <span class="text-[10px] px-2 py-0.2 rounded bg-[#00e5ff]/10 text-[#00e5ff] border border-[#00e5ff]/30 font-mono font-semibold">
+                        {{ post.badge }}
+                      </span>
+                    </div>
+                    <span class="text-[10px] text-gray-500 font-mono">{{ post.role }} &bull; {{ post.time }}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 text-xs font-mono">
+                  <button
+                    @click="toggleFonomicLike(post)"
+                    :class="post.userLiked ? 'text-[#ff3366]' : 'text-gray-400 hover:text-white'"
+                    class="flex items-center gap-1 transition"
+                  >
+                    <span>{{ post.userLiked ? '❤️' : '🤍' }}</span>
+                    <span>{{ post.likes }}</span>
+                  </button>
+                  <span class="text-gray-500">🔄 {{ post.reposts }}</span>
+                </div>
+              </div>
+
+              <!-- Post Body -->
+              <div class="space-y-1">
+                <h3 class="text-sm font-bold text-white font-mono">{{ post.title }}</h3>
+                <p class="text-xs text-gray-300 leading-relaxed font-sans">{{ post.content }}</p>
+              </div>
+
+              <!-- Replies Container -->
+              <div v-if="post.replies.length > 0" class="pt-2 border-t border-[#1e293b] space-y-2">
+                <div
+                  v-for="(rep, ridx) in post.replies"
+                  :key="ridx"
+                  class="p-2.5 bg-[#080d1a] rounded-xl border border-[#1e293b] text-xs font-mono space-y-0.5"
+                >
+                  <div class="flex justify-between text-[10px] text-gray-400">
+                    <span class="text-[#00e5ff] font-bold">@{{ rep.author }}</span>
+                    <span>{{ rep.time }}</span>
+                  </div>
+                  <p class="text-gray-300 font-sans text-xs">{{ rep.text }}</p>
+                </div>
+              </div>
+
+              <!-- Reply Input Field -->
+              <div class="flex gap-2 pt-1 border-t border-[#1e293b]/60">
+                <input
+                  v-model="fonomicReplyInputs[post.id]"
+                  @keyup.enter="addFonomicReply(post)"
+                  placeholder="Post reply to @{{ post.author }}..."
+                  class="flex-1 bg-[#080d1a] border border-[#1e293b] rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-[#00e5ff] font-sans"
+                />
+                <button
+                  @click="addFonomicReply(post)"
+                  class="px-3.5 py-1.5 bg-[#1e293b] hover:bg-[#334155] text-white text-xs font-mono font-semibold rounded-xl transition"
+                >
+                  Reply
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
       <!-- 15. SOLONA.NET (SOLANA HIGH SPEED TPS PARODY)                  -->
       <!-- ============================================================== -->
       <div v-else-if="activeTab.url.includes('solona.net') || activeTab.url.includes('solona.org')" class="min-h-full bg-[#0a0518] text-white font-mono p-6 pb-20">
@@ -2048,7 +2382,92 @@ function getAssetChange(symbol: string, fallback: string): { text: string; isPos
       </div>
 
       <!-- ============================================================== -->
-      <!-- 16. SIMANGE.IO / SIMANGE.ORG (OFFICIAL PORTAL)                 -->
+      <!-- 16. GOOGOL.COM (ALPHABET GOOGLE SEARCH & QUANTUM PARODY)        -->
+      <!-- ============================================================== -->
+      <div v-else-if="activeTab.url.includes('googol.com') || activeTab.url.includes('googol.org')" class="min-h-full bg-white text-[#202124] font-sans p-6 pb-20">
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+            <div class="flex items-center gap-1 text-2xl font-black font-mono cursor-pointer" @click="navigateTo('https://googol.com/')">
+              <span class="text-[#4285F4]">G</span>
+              <span class="text-[#EA4335]">o</span>
+              <span class="text-[#FBBC05]">o</span>
+              <span class="text-[#4285F4]">g</span>
+              <span class="text-[#34A853]">o</span>
+              <span class="text-[#EA4335]">l</span>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-mono">
+              <span class="text-gray-500">GOOG: <b class="text-black">{{ getAssetPrice('GOOG', '$178.40') }}</b></span>
+              <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">Quantum Ready</span>
+            </div>
+          </div>
+
+          <div class="p-6 bg-gray-50 border border-gray-200 rounded-2xl space-y-4">
+            <h2 class="text-lg font-bold text-gray-900 font-mono">Googol Quantum Cloud &amp; Sycamore Tensor Network</h2>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Indexing the entire global economy with superconducting qubit matrices. Search queries execute across parallel quantum realities before classical light hits your screen.
+            </p>
+            <div class="flex gap-2">
+              <input v-model="googolQuery" placeholder="Search Googol Quantum Index..." class="flex-1 border border-gray-300 rounded-xl px-4 py-2 text-xs outline-none focus:border-blue-500 text-black" />
+              <button class="bg-[#4285F4] hover:bg-blue-600 text-white font-bold text-xs px-5 py-2 rounded-xl transition">Quantum Search</button>
+            </div>
+          </div>
+
+          <div class="space-y-3 font-mono">
+            <div class="text-xs font-bold text-gray-400 uppercase tracking-wider">Indexed Intelligence Feed:</div>
+            <div v-for="(item, i) in googolResults" :key="i" class="p-4 bg-white border border-gray-200 rounded-xl space-y-1 hover:shadow-sm transition">
+              <a :href="item.link" class="text-sm font-bold text-[#1a0dab] hover:underline block">{{ item.title }}</a>
+              <div class="text-[11px] text-[#006621]">{{ item.link }}</div>
+              <p class="text-xs text-gray-600 font-sans leading-relaxed">{{ item.snippet }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- 17. MATE.IO (META PLATFORMS & HORIZON METAVERSE PARODY)         -->
+      <!-- ============================================================== -->
+      <div v-else-if="activeTab.url.includes('mate.io') || activeTab.url.includes('mate.org')" class="min-h-full bg-[#18191a] text-[#e4e6eb] font-sans p-6 pb-20">
+        <div class="max-w-3xl mx-auto space-y-6">
+          <div class="flex items-center justify-between border-b border-[#3a3b3c] pb-3">
+            <div class="flex items-center gap-2 cursor-pointer" @click="navigateTo('https://mate.io/')">
+              <span class="text-2xl">🕶️</span>
+              <span class="text-xl font-black bg-gradient-to-r from-[#0064e0] to-[#00a400] bg-clip-text text-transparent font-mono">MATE CORP</span>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-mono">
+              <span class="text-gray-400">MATE: <b class="text-white">{{ getAssetPrice('MATE', '$582.10') }}</b></span>
+              <span class="bg-blue-900/60 text-blue-300 border border-blue-500/30 px-2 py-0.5 rounded font-bold">Horizon Social VR</span>
+            </div>
+          </div>
+
+          <div class="p-5 bg-[#242526] border border-[#3a3b3c] rounded-2xl flex items-center justify-between">
+            <div class="space-y-1">
+              <div class="text-sm font-bold text-white">Horizon Metaverse Spatial Presence</div>
+              <div class="text-xs text-gray-400">Current Avatars Online: {{ vrVisits.toLocaleString() }}</div>
+            </div>
+            <button @click="vrVisits += 5" class="px-4 py-2 bg-[#0064e0] hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition">
+              🥽 Connect VR Headset
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider">Metaverse Horizon Feed:</div>
+            <div v-for="(post, pidx) in mateMetaverseFeed" :key="pidx" class="p-4 bg-[#242526] border border-[#3a3b3c] rounded-xl space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">{{ post.avatar }}</span>
+                  <span class="font-bold text-white">@{{ post.user }}</span>
+                  <span class="text-[10px] bg-[#3a3b3c] text-gray-300 px-1.5 py-0.5 rounded font-mono">{{ post.role }}</span>
+                </div>
+                <button @click="post.likes++" class="text-xs text-blue-400 font-mono hover:text-blue-300">👍 {{ post.likes }}</button>
+              </div>
+              <p class="text-xs text-gray-200 leading-relaxed font-sans">{{ post.text }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- 18. SIMANGE.IO / SIMANGE.ORG (OFFICIAL PORTAL)                 -->
       <!-- ============================================================== -->
       <div v-else-if="activeTab.url.includes('simange.io') || activeTab.url.includes('simange.org')" class="min-h-full bg-[#080a0f] text-gray-200 font-mono p-6 pb-20">
         <div class="max-w-5xl mx-auto space-y-8">

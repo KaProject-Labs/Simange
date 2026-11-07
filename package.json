@@ -17,7 +17,8 @@
     "website": "vite --open /website.html",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "installer": "bun ./installer/index.ts"
   },
   "dependencies": {
     "@tabler/icons-vue": "^3.28.1",

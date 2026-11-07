@@ -5,12 +5,18 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Tag or Release version (e.g. v0.1.0)'
+        required: false
+        default: 'v0.1.0'
 
 permissions:
   contents: write
 
 jobs:
   release:
+    name: Build & Package Desktop Installers
     strategy:
       fail-fast: false
       matrix:
@@ -43,7 +49,18 @@ jobs:
         if: matrix.platform == 'ubuntu-22.04'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+          sudo apt-get install -y \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev \
+            libssl-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libwebkit2gtk-4.1-dev \
+            pkg-config
 
       - name: Install frontend dependencies with Bun
         run: bun install --frozen-lockfile || bun install
@@ -53,9 +70,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: ${{ github.ref_name }}
+          tagName: ${{ github.event.inputs.tag_name || github.ref_name }}
           releaseName: 'Simange v__VERSION__'
-          releaseBody: 'Simulation of Exchange (Simange) automated desktop release. GPL-3.0.'
+          releaseBody: 'Simange (Simulation of Exchange) automated desktop release. Licensed under GNU GPL-3.0.'
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
+
+      - name: Upload Installer Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: simange-release-${{ matrix.platform }}
+          path: |
+            src-tauri/target/release/bundle/**
+          if-no-files-found: warn
+          retention-days: 30
